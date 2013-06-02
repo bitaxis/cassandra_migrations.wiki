@@ -1,4 +1,4 @@
-# Instalation
+## Instalation
 
 1. Download Cassandra from [http://cassandra.apache.org/download/](http://cassandra.apache.org/download/)
 
@@ -28,7 +28,7 @@ If it does not work, try installing JDK version 7:
 Pick the newest java available and try again:  
 `cassandra -f`
 
-# Making it run automatically on startup (tested on Ubuntu)
+## Making it run automatically on startup (tested on Ubuntu)
 
 Create the file /etc/init.d/cassandra with the following content:
 
@@ -111,7 +111,7 @@ chkconfig cassandra on
 
 That's, restart your machine and test it!
 
-# Enable native transport protocol
+## Enable native transport protocol
 
 The native transport protocol is how the ruby driver accesses Cassandra. To configure it, open _/opt/cassandra/conf/cassandra.yaml_ and look for **native_transport_protocol** and set it to **true**
 
