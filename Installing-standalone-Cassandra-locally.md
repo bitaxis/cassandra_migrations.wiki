@@ -19,7 +19,7 @@
 5. Try to run it with:
 `cassandra -f\´
 
-If it does not work, try installing JDK version 7:
+If it does not work, try installing JDK version 7:  
 `sudo apt-get install openjdk-7-jre-headless openjdk-7-jre-lib`
 `sudo update-alternatives --config java`
 
