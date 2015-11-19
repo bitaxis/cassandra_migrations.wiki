@@ -1,4 +1,3 @@
-# Multiple Keyspaces Wiki
 The overall workflow for a multiple keyspace env:
 - define all of your keyspaces/environment combinations as separate environments
   in `cassandra.yml`. You probably want to keep your main or default keyspace as
