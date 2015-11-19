@@ -1,3 +1,89 @@
+## Primary Keys
+
+To create a table with a simple primary key, you may specify the key inline with the column.
+
+```ruby
+class CreatePosts < CassandraMigrations::Migration
+  def up
+    create_table :posts do |p|
+      p.integer :id, primary_key: true
+      p.timestamp :created_at
+      p.string :title
+      p.text :text
+    end
+  end
+
+  def down
+    drop_table :posts
+  end
+end
+```
+
+And now run:
+
+    rake cassandra:migrate
+
+To create a table with compound primary key, specify the primary keys on table creation, i.e.:
+
+```ruby
+class CreatePosts < CassandraMigrations::Migration
+  def up
+    create_table :posts, primary_keys: [:id, :created_at] do |p|
+      p.integer :id
+      p.timestamp :created_at
+      p.string :title
+      p.text :text
+    end
+  end
+
+  def down
+    drop_table :posts
+  end
+end
+```
+
+To create a table with a compound partition key specify the partition keys on table creation, i.e.:
+
+```ruby
+class CreatePosts < CassandraMigrations::Migration
+  def up
+    create_table :posts, partition_keys: [:id, :created_month], primary_keys: [:created_at] do |p|
+      p.integer :id
+      p.string :created_month
+      p.timestamp :created_at
+      p.string :title
+      p.text :text
+    end
+  end
+
+  def self
+    drop_table :posts
+  end
+end
+```
+
+To create a table with a secondary index you add it similar to regular rails indexes, i.e.:
+
+```ruby
+class CreatePosts < CassandraMigrations::Migration
+  def up
+    create_table :posts, primary_keys: [:id, :created_at] do |p|
+      p.integer :id
+      p.timestamp :created_at
+      p.string :title
+      p.text :text
+    end
+
+    create_index :posts, :title, name: 'by_title'
+  end
+
+  def self
+    drop_index 'by_title'
+    drop_table :posts
+  end
+end
+```
+
 ## Additional Table Options
 
 The create_table method allow do pass a hash of options for:
