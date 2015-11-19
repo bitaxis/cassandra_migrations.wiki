@@ -8,3 +8,4 @@
 * [[Migrations DSL]]
 * [[Rake Tasks]]
 * [[Query Helpers]]
+* [[Using Multiple Keyspaces]]
