@@ -1,3 +1,5 @@
+## Additional Table Options
+
 The create_table method allow do pass a hash of options for:
 
 * Clustering Order (clustering_order): A string such as 'a_decimal DESC'
@@ -42,3 +44,22 @@ end
 ```
 
 If using multiple keyspaces, read about [[Using Multiple Keyspaces]].
+
+## Collections
+
+Support for Cassandra collections are provided via the list, set and map column types.
+
+```ruby
+
+class CollectionsListMigration < CassandraMigrations::Migration
+  def up
+    create_table :collection_lists do |t|
+      t.uuid :id, :primary_key => true
+      t.list :my_list, :type => :string
+      t.set :my_set, :type => :float
+      t.map :my_map, :key_type => :uuid, :value_type => :float
+    end
+  end
+end
+
+```
