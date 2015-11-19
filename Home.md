@@ -9,3 +9,4 @@
 * [[Rake Tasks]]
 * [[Query Helpers]]
 * [[Using Multiple Keyspaces]]
+* [[Troubleshooting]]
