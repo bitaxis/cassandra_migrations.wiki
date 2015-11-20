@@ -203,20 +203,20 @@ end
 ```
 ```bash
 $ rake cassandra:migrate
-== CreateUserUDTMigration: migrating =======================================================
+== CreateUserUDTMigration: migrating =========================================
   create_type(user)
   -> CREATE TYPE user (username text, first_name text, last_name text, avatar_url text, birthdate timestamp);
-== CreateUserUDTMigration: migrated (0.0777s) ==============================================
+== CreateUserUDTMigration: migrated (0.0777s) ================================
 
 Migrated 1 version(s) up.
 ```
 
 ```bash
 $ rake cassandra:rollback
-== CreateUserUDTMigration: reverting =======================================================
+== CreateUserUDTMigration: reverting =========================================
   drop_type(user)
   -> DROP TYPE user;
-== CreateUserUDTMigration: reverted (0.0424s) ==============================================
+== CreateUserUDTMigration: reverted (0.0424s) ================================
 
 Rolled back 1 version(s).
 ```
