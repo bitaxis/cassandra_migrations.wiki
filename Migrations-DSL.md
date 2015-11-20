@@ -1,4 +1,4 @@
-## Primary Keys
+## Table Operations
 
 To create a table with a simple primary key, you may specify the key inline with the column.
 
@@ -84,7 +84,27 @@ class CreatePosts < CassandraMigrations::Migration
 end
 ```
 
-## Additional Table Options
+
+## Collections
+
+Support for Cassandra collections are provided via the list, set and map column types.
+
+```ruby
+
+class CollectionsListMigration < CassandraMigrations::Migration
+  def up
+    create_table :collection_lists do |t|
+      t.uuid :id, :primary_key => true
+      t.list :my_list, :type => :string
+      t.set :my_set, :type => :float
+      t.map :my_map, :key_type => :uuid, :value_type => :float
+    end
+  end
+end
+
+```
+
+### Additional Table Options
 
 The create_table method allow do pass a hash of options for:
 
@@ -111,7 +131,24 @@ class WithClusteringOrderMigration < CassandraMigrations::Migration
   end
 end
 ```
-#### Using Alternate/Additional Keyspaces
+
+## Column Operations
+
+Use `add_column` and `remove_column` to alter existing tables.
+
+```ruby
+class AddCategoryToPostsMigration < CassandraMigrations::Migration
+  def up
+    add_column :posts, :category, :text
+  end
+
+  def down
+    remove_column :posts, :category
+  end
+end
+```
+
+## Using Alternate/Additional Keyspaces
 
 The using_keyspace method in a migration allows to execute that migration in
 the context of a specific keyspace:
@@ -130,22 +167,3 @@ end
 ```
 
 If using multiple keyspaces, read about [[Using Multiple Keyspaces]].
-
-## Collections
-
-Support for Cassandra collections are provided via the list, set and map column types.
-
-```ruby
-
-class CollectionsListMigration < CassandraMigrations::Migration
-  def up
-    create_table :collection_lists do |t|
-      t.uuid :id, :primary_key => true
-      t.list :my_list, :type => :string
-      t.set :my_set, :type => :float
-      t.map :my_map, :key_type => :uuid, :value_type => :float
-    end
-  end
-end
-
-```
