@@ -170,11 +170,11 @@ end
 
 If using multiple keyspaces, read about [[Using Multiple Keyspaces]].
 
-## Using Raw CQL
+## Unsupported Operations
 
-If you need to alter your schema in a way not supported by the DSL, executing a CQL statement directly is recommended.
+If you need to alter your schema in a way not supported by the DSL yet, executing a CQL statement directly is recommended.
 
-```
+```ruby
 class CreateUserUDTMigration < CassandraMigrations::Migration
 class Createudt < CassandraMigrations::Migration
   def up
