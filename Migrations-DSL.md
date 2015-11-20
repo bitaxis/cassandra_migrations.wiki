@@ -1,5 +1,7 @@
 ## Table Operations
 
+Use `create_table` and `drop_table` to manage tables within your configured keyspace.
+
 To create a table with a simple primary key, you may specify the key inline with the column.
 
 ```ruby
@@ -167,3 +169,55 @@ end
 ```
 
 If using multiple keyspaces, read about [[Using Multiple Keyspaces]].
+
+## Using Raw CQL
+
+If you need to alter your schema in a way not supported by the DSL, executing a CQL statement directly is recommended.
+
+```
+class CreateUserUDTMigration < CassandraMigrations::Migration
+class Createudt < CassandraMigrations::Migration
+  def up
+    cql = %(
+            CREATE TYPE user (
+              username text,
+              first_name text,
+              last_name text,
+              avatar_url text,
+              birthdate timestamp
+            );
+           )
+    announce_operation "create_type(user)"
+    announce_suboperation cql.gsub(/\n\s*/, '').gsub(/,/, ', ')
+
+    execute(cql)
+  end
+
+  def down
+    cql = "DROP TYPE user;"
+    announce_operation "drop_type(user)"
+    announce_suboperation cql
+
+    execute(cql)
+  end
+end
+```
+```bash
+$ rake cassandra:migrate
+== Createudt: migrating =======================================================
+  create_type(user)
+  -> CREATE TYPE user (username text, first_name text, last_name text, avatar_url text, birthdate timestamp);
+== Createudt: migrated (0.0777s) ==============================================
+
+Migrated 1 version(s) up.
+```
+
+```bash
+$ rake cassandra:rollback
+== Createudt: reverting =======================================================
+  drop_type(user)
+  -> DROP TYPE user;
+== Createudt: reverted (0.0424s) ==============================================
+
+Rolled back 1 version(s).
+```
