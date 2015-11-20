@@ -176,7 +176,6 @@ If you need to alter your schema in a way not supported by the DSL yet, executin
 
 ```ruby
 class CreateUserUDTMigration < CassandraMigrations::Migration
-class Createudt < CassandraMigrations::Migration
   def up
     cql = %(
             CREATE TYPE user (
@@ -204,20 +203,20 @@ end
 ```
 ```bash
 $ rake cassandra:migrate
-== Createudt: migrating =======================================================
+== CreateUserUDTMigration: migrating =======================================================
   create_type(user)
   -> CREATE TYPE user (username text, first_name text, last_name text, avatar_url text, birthdate timestamp);
-== Createudt: migrated (0.0777s) ==============================================
+== CreateUserUDTMigration: migrated (0.0777s) ==============================================
 
 Migrated 1 version(s) up.
 ```
 
 ```bash
 $ rake cassandra:rollback
-== Createudt: reverting =======================================================
+== CreateUserUDTMigration: reverting =======================================================
   drop_type(user)
   -> DROP TYPE user;
-== Createudt: reverted (0.0424s) ==============================================
+== CreateUserUDTMigration: reverted (0.0424s) ==============================================
 
 Rolled back 1 version(s).
 ```
