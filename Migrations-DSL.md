@@ -1,3 +1,23 @@
+## Types
+
+Use the following type identifiers for fields. Call these methods on the table instance, or pass these as symbols or strings when other operations (e.g. `add_column`, `remove_column`):
+
+* text
+* integer
+* decimal
+* float
+* double
+* boolean
+* uuid
+* timeuuid
+* inet
+* timestamp
+* datetime
+* binary
+* list (use `:type` option)
+* set (use `:type` option)
+* map (use `:key_type` and `:value_type` options)
+
 ## Table Operations
 
 Use `create_table` and `drop_table` to manage tables within your configured keyspace.
@@ -25,7 +45,7 @@ And now run:
 
     rake cassandra:migrate
 
-To create a table with compound primary key, specify the primary keys on table creation, i.e.:
+### Compound primary key
 
 ```ruby
 class CreatePosts < CassandraMigrations::Migration
@@ -44,7 +64,7 @@ class CreatePosts < CassandraMigrations::Migration
 end
 ```
 
-To create a table with a compound partition key specify the partition keys on table creation, i.e.:
+### Compound partition key
 
 ```ruby
 class CreatePosts < CassandraMigrations::Migration
@@ -64,7 +84,7 @@ class CreatePosts < CassandraMigrations::Migration
 end
 ```
 
-To create a table with a secondary index you add it similar to regular rails indexes, i.e.:
+### Secondary index
 
 ```ruby
 class CreatePosts < CassandraMigrations::Migration
