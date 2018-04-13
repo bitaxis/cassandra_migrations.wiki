@@ -1,4 +1,4 @@
-## Instalation
+## Installation
 
 1. Download Cassandra from [http://cassandra.apache.org/download/](http://cassandra.apache.org/download/)
 
