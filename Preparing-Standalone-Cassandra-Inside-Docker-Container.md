@@ -17,7 +17,7 @@ services:
       - 9042:9042
 ```
 
-With the above file in place, execute the `docker-compose up -d` command to bring up a single-node Cassandra.  You can connect to it once you log entries like these via `docker logs -f cassandra`:
+With the above file in place, execute the `docker-compose up cassandra` command to bring up a single-node Cassandra.  You can connect to it once you log entries like these:
 
 ```
 INFO  [main] 2018-04-14 17:41:04,821 NativeTransportService.java:70 - Netty using native Epoll event loop
