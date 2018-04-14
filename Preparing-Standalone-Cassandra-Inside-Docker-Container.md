@@ -4,7 +4,7 @@ You can run Cassandra locally (or on another machine) as a Docker container.  Do
 
 ## Docker Compose
 
-You can manage Cassandra on your development setup using Docker Compose.  Here is a sample docker-compose.yml file:
+You can manage Cassandra on your development setup using Docker Compose.  Here is a sample `docker-compose.yml` file:
 
 ```
 version: '3.1'
