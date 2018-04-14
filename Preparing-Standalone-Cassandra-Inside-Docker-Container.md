@@ -1,6 +1,6 @@
 ## Introduction
 
-You can run Cassandra locally (or on another machine) as a Docker container.  Doing so can be more advantageous over installing Cassandra natively on your machine, as the setup is easier.  See [Docker Hub](https://hub.docker.com/_/cassandra/) for more information.
+You can run Cassandra locally (or on another machine) as a Docker container.  Doing so can be advantageous over installing Cassandra natively on your machine, as the setup is easier.  See [Docker Hub](https://hub.docker.com/_/cassandra/) for more information.
 
 ## Docker Compose
 
