@@ -16,3 +16,5 @@ services:
     ports:
       - 9042:9042
 ```
+
+With the above file in place, simply run `docker-compose up -d`, and a single-node Cassandra will be up and running.
