@@ -241,7 +241,7 @@ $ rake cassandra:rollback
 Rolled back 1 version(s).
 ```
 
-## Additional Operations
+## Additional Unsupported Operations
 
 These operations are also available for use inside migrations:
 
