@@ -247,4 +247,4 @@ These operations are also available for use inside migrations:
 
 * `execute_file(path)` - This operation takes a file path string, reads in its content, and executes operations therein by calling `#execute_text`.
 * `execute_statement(stmt)` - This operation takes a single CQL statement as a string and executes it.
-* `execute_text(text)` - This operation takes a string consisting of multiple CQL statements and executes them one at a time.
+* `execute_text(text)` - This operation takes a string consisting of multiple CQL statements delimited by semi-colons (;) and executes them one at a time.
