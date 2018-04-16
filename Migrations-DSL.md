@@ -172,7 +172,7 @@ end
 
 ## Using Alternate/Additional Keyspaces
 
-The using_keyspace method in a migration allows to execute that migration in
+The `using_keyspace` method in a migration allows to execute that migration in
 the context of a specific keyspace:
 
 ```ruby
@@ -188,7 +188,9 @@ class WithAlternateKeyspaceMigration < CassandraMigrations::Migration
 end
 ```
 
-If using multiple keyspaces, read about [[Using Multiple Keyspaces]].
+However, note that the `using_keyspace` method names a keyspace explicitly, which may not play well if your additional keyspaces are named differently among your development, test, and production environments.
+
+To avoid this potential pitfall, the `use_keyspace` method was introduced.  Read more about it in [[Using Multiple Keyspaces]].
 
 ## Unsupported Operations
 
