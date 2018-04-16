@@ -85,7 +85,7 @@ While `{name}` ought to be chosen to indicate the keyspace's purpose, the actual
 
 ## Targeting Additional Keyspace(s) With Migrations
 
-Now, when targeting an additional keyspace with a migration, invoke the `use_keyspace` method and provide migration logic within the supplied block, as shown below.
+Now, when targeting an additional keyspace with a migration, invoke the `use_keyspace` method and supply the `{name}` to target the appropriate keyspace.  Then, provide migration logic within the supplied block, as shown below.
 
 ```ruby
 class WithAlternateKeyspaceMigration < CassandraMigrations::Migration
