@@ -101,3 +101,8 @@ end
 ```
 
 Once the block ends, migration target will revert to the default keyspace.
+
+> *Side Note*: If you're going to be using multiple keyspaces in one application
+> (specially with cql-rb), you probably want to just fully qualify your table names
+> in your queries rather than having to call `USE <keyspace>` all over the place.
+> Specially since cql-rb encourages you to only have one client object per application.
