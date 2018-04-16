@@ -83,6 +83,26 @@ data-production:
 
 Note that while `{name}` ought to be chosen to indicate the keyspace's purpose, the actual choices of keyspace names is up to you.
 
+## Targeting Additional Keyspace(s) With Migrations
+
+When targeting an additional keyspace with a migration, invoke the `use_keyspace` method and provide the migration logic with the supplied block, like so:
+
+```ruby
+class WithAlternateKeyspaceMigration < CassandraMigrations::Migration
+  def up
+    use_keyspace(:data) do
+      create_table :collection_lists, options: {compact_storage: true} do |t|
+        t.uuid :id, :primary_key => true
+        t.decimal :a_decimal
+      end
+    end
+  end
+end
+```
+
+
+
+
 - define all of your keyspaces/environment combinations as separate environments
   in `cassandra.yml`. You probably want to keep your main or default keyspace as
   just plain `development` or 'production`, especially if you're using the
