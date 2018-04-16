@@ -81,11 +81,11 @@ data-production:
     datacenter2: 2
 ```
 
-While `{name}` ought to be chosen to indicate the keyspace's purpose, the actual choices of keyspace names is up to you.  In addition, you should also have the same number of environments for each additional keyspace as those for the default keyspace.
+While `{name}` ought to be chosen to indicate the keyspace's purpose, the actual keyspace names is up to you.  In addition, you should also have the same number of environments for each additional keyspace as those for the default keyspace.
 
 ## Targeting Additional Keyspace(s) With Migrations
 
-Now, when targeting an additional keyspace with a migration, invoke the `use_keyspace` method and provide the migration logic with the supplied block, as shown below.
+Now, when targeting an additional keyspace with a migration, invoke the `use_keyspace` method and provide migration logic within the supplied block, as shown below.
 
 ```ruby
 class WithAlternateKeyspaceMigration < CassandraMigrations::Migration
