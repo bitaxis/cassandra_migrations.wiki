@@ -188,7 +188,7 @@ class WithAlternateKeyspaceMigration < CassandraMigrations::Migration
 end
 ```
 
-However, note that the `using_keyspace` method names a keyspace explicitly, which may not play well if your additional keyspaces are named differently among your development, test, and production environments.
+However, note that the `using_keyspace` method names a keyspace explicitly, which will not work if the additional keyspaces are named differently among development, test, and production environments.
 
 To avoid this potential pitfall, the `use_keyspace` method was introduced.  Read more about it in [[Using Multiple Keyspaces]].
 
