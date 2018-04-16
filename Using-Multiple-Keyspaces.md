@@ -5,6 +5,8 @@ The overall workflow for a multiple keyspace environment consists of multiple "s
 1. Additional keyspace #2 environments
 1. Etc.
 
+## Default Keyspace Environments
+
 First, define the default keyspace environments in `config/cassandra.yml` using canonical Rails conventions.  For example:
 
 ```yml
@@ -40,6 +42,8 @@ production:
     datacenter1: 3
     datacenter2: 2
 ```
+
+## Additional Keyspace Environments
 
 Now, for each additional keyspace your application is to work with, define the keyspace environments for it.  Each additional keyspace environment is to be named using the `{name}`-`{environment}` convention.  For example:
 
