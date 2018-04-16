@@ -81,7 +81,7 @@ data-production:
     datacenter2: 2
 ```
 
-While `{name}` ought to be chosen to indicate the keyspace's purpose, the actual choices of keyspace names is up to you.
+While `{name}` ought to be chosen to indicate the keyspace's purpose, the actual choices of keyspace names is up to you.  In addition, you should also have the same number of environments for each additional keyspace as those for the default keyspace.
 
 ## Targeting Additional Keyspace(s) With Migrations
 
