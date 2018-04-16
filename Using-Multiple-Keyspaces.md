@@ -1,9 +1,7 @@
-The overall workflow for a multiple keyspace environment consists of multiple "sections" in your `config/cassandra.yml` file, which are outlined as follows:
+The overall workflow for a multiple keyspace environment consists of multiple "sections" in your `config/cassandra.yml` file, outlined as follows:
 
 1. Default keyspace environments
-1. Additional keyspace #1 environments
-1. Additional keyspace #2 environments
-1. Etc.
+1. Additional keyspace environments, one for each additional keyspace
 
 ## Default Keyspace Environments
 
