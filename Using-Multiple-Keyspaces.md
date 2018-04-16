@@ -81,11 +81,11 @@ data-production:
     datacenter2: 2
 ```
 
-Note that while `{name}` ought to be chosen to indicate the keyspace's purpose, the actual choices of keyspace names is up to you.
+While `{name}` ought to be chosen to indicate the keyspace's purpose, the actual choices of keyspace names is up to you.
 
 ## Targeting Additional Keyspace(s) With Migrations
 
-When targeting an additional keyspace with a migration, invoke the `use_keyspace` method and provide the migration logic with the supplied block, like so:
+Now, when targeting an additional keyspace with a migration, invoke the `use_keyspace` method and provide the migration logic with the supplied block, as shown below.
 
 ```ruby
 class WithAlternateKeyspaceMigration < CassandraMigrations::Migration
@@ -100,19 +100,4 @@ class WithAlternateKeyspaceMigration < CassandraMigrations::Migration
 end
 ```
 
-
-
-
-- define all of your keyspaces/environment combinations as separate environments
-  in `cassandra.yml`. You probably want to keep your main or default keyspace as
-  just plain `development` or 'production`, especially if you're using the
-  queries stuff (so as to confuse Rails as little as possible)
-- make sure to run `rake cassandra:create` for all of them
-- if you use `using_keyspace` in all your migrations for keyspaces defined in
-  environments other than the standard Rails ones, you won't have to run them for
-  each 'special' environment.
-
-> *Side Note*: If you're going to be using multiple keyspaces in one application
-> (specially with cql-rb), you probably want to just fully qualify your table names
-> in your queries rather than having to call `USE <keyspace>` all over the place.
-> Specially since cql-rb encourages you to only have one client object per application.
+Once the block ends, migration target will revert to the default keyspace.
