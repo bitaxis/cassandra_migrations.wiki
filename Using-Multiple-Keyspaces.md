@@ -1,4 +1,4 @@
-> *Note*: This feature is available starting with version 1.3.0 of this gem.
+> *Note*: This feature is available starting with version `1.3.0` of this gem.
 
 The overall workflow for a multiple keyspace environment consists of multiple "sections" in your `config/cassandra.yml` file, outlined as follows:
 
