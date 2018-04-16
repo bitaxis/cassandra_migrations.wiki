@@ -43,7 +43,7 @@ production:
 
 ## Additional Keyspace Environments
 
-Now, for each additional keyspace your application is to work with, define the keyspace environments for it.  Each additional keyspace environment is to be named using the `{name}`-`{environment}` convention.  For example:
+Now, for each additional keyspace your application is to work with, define a set of keyspace environments for it.  Each additional keyspace environment in such a set is to be named using the `{name}`-`{environment}` convention.  For example:
 
 ```yml
 data-development:
