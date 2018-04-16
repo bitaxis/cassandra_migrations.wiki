@@ -1,7 +1,8 @@
 The overall workflow for a multiple keyspace environment consists of multiple "sections" in your `config/cassandra.yml` file, which are outlined as follows:
 
 1. Default keyspace environments
-1. Additional keyspace environments #1
+1. Additional keyspace #1 environments
+1. Additional keyspace #2 environments
 1. Etc.
 
 First, define the default keyspace environments in `config/cassandra.yml` using canonical Rails conventions.  For example:
