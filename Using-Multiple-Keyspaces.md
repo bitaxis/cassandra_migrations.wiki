@@ -1,4 +1,83 @@
-The overall workflow for a multiple keyspace env:
+The overall workflow for a multiple keyspace environment consists of multiple "sections" in your `config/cassandra.yml` file, which are outlined as follows:
+
+1. Default keyspace environments
+1. Additional keyspace environments #1
+1. Etc.
+
+First, define the default keyspace environments in `config/cassandra.yml` using canonical Rails conventions.  For example:
+
+```yml
+development:
+  hosts:
+    - 127.0.0.1
+  port: 9042
+  keyspace: my_app_dev
+  replication:
+    class: SimpleStrategy
+    replication_factor: 1
+
+test:
+  hosts:
+    - 127.0.0.1
+  port: 9042
+  keyspace: my_app_test
+  replication:
+    class: 'SimpleStrategy'
+    replication_factor: 1
+
+production:
+  hosts:
+    - 'cass1.my_app.biz'
+    - 'cass2.my_app.biz'
+    - 'cass3.my_app.biz'
+  port: 9042
+  keyspace: my_app
+  username: myappuser
+  password: password1
+  replication:
+    class: NetworkTopologyStrategy
+    datacenter1: 3
+    datacenter2: 2
+```
+
+Now, for each additional keyspace your application is to work with, define the keyspace environments for it.  Each additional keyspace environment is to be named using the `{name}`-`{environment}` convention.  For example:
+
+```yml
+data-development:
+  hosts:
+    - 127.0.0.1
+  port: 9042
+  keyspace: my_data_dev
+  replication:
+    class: SimpleStrategy
+    replication_factor: 1
+
+data-test:
+  hosts:
+    - 127.0.0.1
+  port: 9042
+  keyspace: my_data_test
+  replication:
+    class: 'SimpleStrategy'
+    replication_factor: 1
+
+data-production:
+  hosts:
+    - 'cass1.my_app.biz'
+    - 'cass2.my_app.biz'
+    - 'cass3.my_app.biz'
+  port: 9042
+  keyspace: my_data
+  username: myappuser
+  password: password1
+  replication:
+    class: NetworkTopologyStrategy
+    datacenter1: 3
+    datacenter2: 2
+```
+
+Note that while `{name}` ought to be chosen to indicate the keyspace's purpose, the actual choices of keyspace names is up to you.
+
 - define all of your keyspaces/environment combinations as separate environments
   in `cassandra.yml`. You probably want to keep your main or default keyspace as
   just plain `development` or 'production`, especially if you're using the
